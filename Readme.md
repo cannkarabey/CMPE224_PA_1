@@ -1,4 +1,182 @@
-PDF'teki (CMPE 224-343 Programming Homework 1) tüm gereksinimler, kurallar ve yapılması gerekenler aşağıda adım adım özetlenmiştir.
+Here is the summary of all requirements, rules, and tasks from the PDF (CMPE 224-343 Programming Homework 1), step-by-step, in English.
+
+---------- Section 1: General Rules and Timeline ----------
+
+Deadline: The final submission deadline for the assignment is Sunday, October 26, 2025, at 23:55.
+
+Group Work: You are allowed to complete this assignment in groups of only 2 people.
+
+If you choose to work with a partner, you must add both of your names to the Excel file shared on LMS by Monday, October 13, at 23:59.
+
+No more names can be added after this deadline, and you will have to complete the assignment individually.
+
+Methods for Asking Questions: Questions related to the homework will only be accepted via these two options:
+
+Moodle Forum: The "HW Question-and-Answer (Q&A) Forum" on Moodle.
+
+Recitation Hours: Two Q&A hours will be held via Zoom:
+
+Friday, October 17, 18:00-19:00
+
+Friday, October 24, 18:00-19:00
+
+Additionally, the course tutors (Alperen Karadağ, Aysel Arpacı, Mert Temür) can help during their office hours.
+
+You are expected to have read the homework document thoroughly before asking questions.
+
+Grader: The assignment will be graded by TA Deniz Merve Uzun.
+
+---------- Section 2: Programming Task - Core Requirements ----------
+
+In this assignment, you are required to solve two programming problems.
+
+Mandatory Data Structure: You must design and implement your own graph data structure using adjacency lists, taking inspiration from your textbook.
+
+Restriction: You are not allowed to use any external library or .jar file.
+
+Important: Any solutions that do not use a graph data structure will not be evaluated.
+
+Method Names: You ARE NOT ALLOWED to modify the given method names. However, you may define additional data members or member functions if necessary.
+
+Class Names: Your class names MUST BE as shown in the homework description.
+
+---------- Section 3: Question 1 (25 Points) - Critical Bridges ----------
+
+Scenario: You are working on a network of sea bridges (two-way route / edge) that connect the islands (city node / vertex) of an archipelago nation.
+
+Objective: You need to identify "critical bridges." A critical bridge is one whose failure or closure for maintenance would completely isolate some parts (islands) of the country, i.e., disconnect the network.
+
+Your Tasks:
+
+Implement a program that identifies all critical bridges in the network.
+
+Print each critical bridge you find as a pair of islands (u, v), ordered lexicographically (by dictionary order).
+
+Finally, print the total number of critical bridges found.
+
+Input Format:
+
+The first line contains two integers: $N$ (total number of islands/vertices) and $M$ (total number of bridges/edges). Islands are labeled from 0 to $N-1$.
+
+The next $M$ lines each contain two integers: $U$ and $V$. This indicates a two-way ($U \leftrightarrow V$) bridge between islands $U$ and $V$.
+
+There are no parallel bridges or self-loops.
+
+Output Format:
+
+On the first line, print the text "Bridge list:".
+
+On the following lines, print each (u, v) pair representing a critical bridge as "u v" (with a space in between).
+
+The pairs must be listed lexicographically (sorted first by u, then by v).
+
+On the final line: Print in the format "Total bridges: K" (K = total number of critical bridges found).
+
+If there are no critical bridges, print only "Total bridges: 0".
+
+---------- Section 4: Question 2 (25 Points) - Museums (Bipartite Check) ----------
+
+Scenario: You are managing crowd flow in a museum district. Museums (landmark / vertex) and the pedestrian passages between them (two-way corridor / edge) form a network.
+
+Objective: To check if it's possible to divide the network into two groups, "Blue" and "Gold." The rule is that every corridor (edge) must always connect a Blue museum to a Gold museum. This is checking if the graph is 2-colorable or Bipartite.
+
+Your Tasks:
+
+Detect all connected subnetworks (components) in the graph.
+
+For each subnetwork, check if it is 2-colorable (Bipartite) using Breadth-First Search (BFS).
+
+If a component is not Bipartite, print one odd-length cycle found during your BFS as a witness.
+
+Input Format:
+
+The first line: $N$ (total number of museums/vertices, from 0 to $N-1$) and $M$ (total number of corridors/edges).
+
+The next $M$ lines: $U$ and $V$ (a two-way corridor between two museums).
+
+The graph may be disconnected (contain multiple components).
+
+Output Format:
+
+Process the components in increasing order of their smallest vertex ID.
+
+If the component is Bipartite: Print "Component i: Bipartite".
+
+If it is not Bipartite: Print "Component i: Not Bipartite" AND on the next line, print the odd-length cycle you found in the format "Odd cycle: v0 v1 v2 ... v0" (the cycle must start and end at the same vertex).
+
+---------- Section 5: Coding Standards and Commenting ----------
+
+Documentation: Your Java source code must be WELL DOCUMENTED; this is part of your grade.
+
+File Header Information: You must add a header at the beginning of every Java file containing information like your ID, name, section, and assignment number (an example is provided in the PDF).
+
+Function Comments: You must add detailed comments at the beginning of each function explaining it (Summary, Precondition, Postcondition) (an example is provided in the PDF).
+
+Indentation: Pay attention to proper indentation in your code.
+
+---------- Section 6: Reporting (PA Report Format) ----------
+
+In addition to the code, you must prepare a maximum 3-page PDF report.
+
+The report must not be hand-written.
+
+The report must include the following sections in order:
+
+Information (2.5%): Your ID, name, section, and assignment number.
+
+Problem Statement and Code Design (15%): A brief summary of the problem and your task. You must create a structure chart (e.g., using PowerPoint) showing the modular design rationale of your solution.
+
+Implementation and Functionality (20%): Describe each sub-module (program). Include the input/output parameters (names and types) for each module, as well as the pseudocode algorithm it uses.
+
+Testing (7.5%): You must provide a tester class that identifies key test points of your program. This class should generate additional test data (apart from the given samples). Explain what each test is checking. Describe any program bugs (tests with incorrect results).
+
+Final Assessments (5%): Briefly answer the following 5 questions:
+
+What were the trouble points in completing this assignment?
+
+Which parts were the most challenging for you?
+
+What did you like about the assignment? What did you learn from it?
+
+Did you use any Artificial Intelligence (AI) tools (e.g., ChatGPT, Gemini, etc.)?
+
+(4a) If yes, specify which tools you used and how (e.g., to clarify a concept, check logic, debug, or generate comments).
+
+(4b) How did you ensure that your final submission reflects your own understanding and original work?
+
+(5) How did AI assistance (if used) affect your learning process?
+
+(5b) What are the ethical boundaries you think should apply when using AI in academic work?
+
+---------- Section 7: Submission and Grading ----------
+
+Submission Method:
+
+You must upload your code (Java) to VPL on LMS. Code not uploaded to VPL will not be graded.
+
+You must upload your prepared PDF Report to the submission place on LMS.
+
+Hardcopy submission is not needed.
+
+Late Submission: 20 points will be deducted for each late day.
+
+Grading Distribution:
+
+Codes (50%):
+
+Question 1 (25%) and Question 2 (25%).
+
+Distribution: 15% VPL (available test cases), 15% Hidden test cases, 20% Approach to the problem.
+
+Report (50%):
+
+Question 1 (25%) and Question 2 (25%).
+
+Distribution: 2.5% Information, 15% Problem/Design, 20% Implementation, 7.5% Testing, 5% Final Assessments.
+
+----------------------------------------------------------------------------------------------
+
+PDF'teki (CMPE 224-343 Programming Homework 1) tüm gereksinimlerin, kuralların ve yapılması gerekenlerin adım adım özeti aşağıdadır.
 
 ---------- Bölüm 1: Genel Kurallar ve Zaman Çizelgesi ----------
 
@@ -26,9 +204,6 @@ Soruları sormadan önce ödev dökümanını iyice okumuş olmanız beklenmekte
 
 Değerlendirici: Ödev, TA Deniz Merve Uzun tarafından notlandırılacaktır.
 
-
-
-
 ---------- Bölüm 2: Programlama Görevi - Temel Gereksinimler ----------
 
 Bu ödevde iki adet programlama sorusunu çözmeniz gerekmektedir.
@@ -42,9 +217,6 @@ Kısıtlama: Hiçbir harici kütüphane veya .jar dosyası kullanmanıza izin ve
 Metod İsimleri: Size verilen metod isimlerini DEĞİŞTİREMEZSİNİZ. Ancak, gerekirse ek veri üyeleri (data members) veya üye fonksiyonlar (member functions) tanımlayabilirsiniz.
 
 Sınıf İsimleri: Sınıf (class) isimleriniz ödev tanımında gösterildiği gibi OLMALIDIR.
-
-
-
 
 ---------- Bölüm 3: Soru 1 (25 Puan) - Kritik Köprüler ----------
 
@@ -80,9 +252,6 @@ Son satıra: "Total bridges: K" (K = bulunan toplam kritik köprü sayısı) for
 
 Eğer hiç kritik köprü yoksa, sadece "Total bridges: 0" basın.
 
-
-
-
 ---------- Bölüm 4: Soru 2 (25 Puan) - Müzeler (Bipartite Kontrolü) ----------
 
 Senaryo: Bir müze bölgesindeki kalabalık akışını yönetiyorsunuz. Müzeler (landmark / vertex) ve aralarındaki yaya geçitleri (two-way corridor / edge) bir ağ oluşturur.
@@ -113,9 +282,6 @@ Eğer component Bipartite ise: "Component i: Bipartite" basın.
 
 Eğer Bipartite değilse: "Component i: Not Bipartite" basın VE bir sonraki satıra "Odd cycle: v0 v1 v2 ... v0" formatında bulduğunuz tek-uzunluklu döngüyü basın (döngü başladığı yerde bitmeli).
 
-
-
-
 ---------- Bölüm 5: Kodlama Standartları ve Yorumlama ----------
 
 Dokümantasyon: Java kaynak kodlarınız ÇOK İYİ YORUMLANMIŞ (WELL DOCUMENTED) olmalıdır; bu, notunuzun bir parçasıdır.
@@ -125,9 +291,6 @@ Dosya Başı Bilgisi: Her Java dosyasının başına ID, isim, section ve ödev 
 Fonksiyon Yorumları: Her fonksiyonun başına, o fonksiyonu açıklayan (Özet, Önkoşul, Sonkoşul) detaylı yorumlar eklemelisiniz (PDF'te örnek verilmiştir).
 
 Girintileme (Indentation): Kodunuzun düzgün girintilenmiş olmasına dikkat edin.
-
-
-
 
 ---------- Bölüm 6: Raporlama (PA Rapor Formatı) ----------
 
@@ -155,16 +318,13 @@ Hangi kısımlar sizin için en zorlayıcıydı?
 
 Yapay zeka (AI) araçları (ChatGPT, Gemini vb.) kullandınız mı?
 
-Kullandıysanız (4a), hangilerini ve nasıl (konsept anlama, mantık kontrolü, debug, yorum yazdırma vb.)?
+(4a) Kullandıysanız, hangilerini ve nasıl (konsept anlama, mantık kontrolü, debug, yorum yazdırma vb.)?
 
 (4b) Son teslim ettiğiniz işin kendi anlayışınızı ve özgün çalışmanızı yansıttığından nasıl emin oldunuz?
 
 (5) AI yardımı (eğer kullandıysanız) öğrenme sürecinizi nasıl etkiledi?
 
 (5b) Akademik çalışmalarda AI kullanırken uygulanması gereken etik sınırlar sizce nelerdir?
-
-
-
 
 ---------- Bölüm 7: Teslimat ve Notlandırma ----------
 
@@ -178,7 +338,7 @@ Hardcopy (basılı kopya) teslimatı yoktur.
 
 Geç Teslim: Geç teslim edilen her gün için 20 puan düşülecektir.
 
-Not Dağılmı:
+Not Dağılımı:
 
 Kodlar (%50):
 
@@ -191,3 +351,5 @@ Rapor (%50):
 Soru 1 (%25) ve Soru 2 (%25).
 
 Dağılım: %2.5 Bilgi, %15 Problem/Tasarım, %20 Implementasyon, %7.5 Test, %5 Final Değerlendirme.
+
+----------------------------------------------------------------------------------------------
