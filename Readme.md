@@ -174,7 +174,7 @@ Question 1 (25%) and Question 2 (25%).
 
 Distribution: 2.5% Information, 15% Problem/Design, 20% Implementation, 7.5% Testing, 5% Final Assessments.
 
-----------------------------------------------------------------------------------------------
+---
 
 PDF'teki (CMPE 224-343 Programming Homework 1) tüm gereksinimlerin, kuralların ve yapılması gerekenlerin adım adım özeti aşağıdadır.
 
@@ -352,4 +352,4 @@ Soru 1 (%25) ve Soru 2 (%25).
 
 Dağılım: %2.5 Bilgi, %15 Problem/Tasarım, %20 Implementasyon, %7.5 Test, %5 Final Değerlendirme.
 
-----------------------------------------------------------------------------------------------
+---

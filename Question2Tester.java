@@ -39,6 +39,12 @@ public class Question2Tester {
         testCase11_ComplexNonBipartite();
         testCase12_EmptyGraph();
         
+        // VPL Test Cases
+        testVPL_Case1();
+        testVPL_Case2();
+        testVPL_Case4();
+        testVPL_Case5();
+        
         System.out.println("\n=== ALL TESTS COMPLETED ===");
     }
     
@@ -323,5 +329,104 @@ public class Question2Tester {
         System.out.println("OR");
         System.out.println("Component X: Not Bipartite");
         System.out.println("Odd cycle: v0 v1 v2 ... v0");
+        System.out.println();
+        System.out.println("Note: Odd cycles should start from the minimum vertex");
+        System.out.println("and follow the natural order of vertices (e.g., 0 1 2 0)");
+    }
+    
+    /**
+     * VPL Test Case 1: Mixed components
+     * Tests: Component 1 (triangle) + Component 2 (bipartite)
+     * Expected: Component 1: Not Bipartite, Component 2: Bipartite
+     */
+    public static void testVPL_Case1() {
+        System.out.println("VPL Test Case 1: Mixed Components");
+        System.out.println("Description: Tests algorithm on disconnected graph with triangle and bipartite component");
+        System.out.println("Graph: Component 1: 0-1-2-0 (triangle), Component 2: 3-4-5 (bipartite)");
+        System.out.println("Expected Result: Component 1: Not Bipartite, Component 2: Bipartite");
+        System.out.println("Input:");
+        System.out.println("6 5");
+        System.out.println("0 1");
+        System.out.println("1 2");
+        System.out.println("2 0");
+        System.out.println("3 4");
+        System.out.println("4 5");
+        System.out.println("Expected Output:");
+        System.out.println("Component 1: Not Bipartite");
+        System.out.println("Odd cycle: 0 1 2 0");
+        System.out.println("Component 2: Bipartite");
+        System.out.println("---\n");
+    }
+    
+    /**
+     * VPL Test Case 2: Triangle
+     * Tests: Simple triangle (3-cycle)
+     * Expected: Component 1: Not Bipartite
+     */
+    public static void testVPL_Case2() {
+        System.out.println("VPL Test Case 2: Triangle");
+        System.out.println("Description: Tests algorithm on a simple triangle");
+        System.out.println("Graph: 0-1-2-0 (triangle)");
+        System.out.println("Expected Result: Component 1: Not Bipartite");
+        System.out.println("Input:");
+        System.out.println("3 3");
+        System.out.println("0 1");
+        System.out.println("1 2");
+        System.out.println("2 0");
+        System.out.println("Expected Output:");
+        System.out.println("Component 1: Not Bipartite");
+        System.out.println("Odd cycle: 0 1 2 0");
+        System.out.println("---\n");
+    }
+    
+    /**
+     * VPL Test Case 4: Complex mixed components
+     * Tests: Multiple components with different bipartiteness
+     * Expected: Component 1: Not Bipartite, Component 2: Not Bipartite
+     */
+    public static void testVPL_Case4() {
+        System.out.println("VPL Test Case 4: Complex Mixed Components");
+        System.out.println("Description: Tests algorithm on complex disconnected graph");
+        System.out.println("Graph: Component 1: 0-1-2-3-1 (triangle), Component 2: 5-6-7-5 (triangle)");
+        System.out.println("Expected Result: Both components should be Not Bipartite");
+        System.out.println("Input:");
+        System.out.println("8 8");
+        System.out.println("0 1");
+        System.out.println("1 2");
+        System.out.println("2 3");
+        System.out.println("3 1");
+        System.out.println("3 4");
+        System.out.println("5 6");
+        System.out.println("6 7");
+        System.out.println("7 5");
+        System.out.println("Expected Output:");
+        System.out.println("Component 1: Not Bipartite");
+        System.out.println("Odd cycle: 1 2 3 1");
+        System.out.println("Component 2: Not Bipartite");
+        System.out.println("Odd cycle: 5 6 7 5");
+        System.out.println("---\n");
+    }
+    
+    /**
+     * VPL Test Case 5: 5-cycle
+     * Tests: Odd-length cycle (5-cycle)
+     * Expected: Component 1: Not Bipartite
+     */
+    public static void testVPL_Case5() {
+        System.out.println("VPL Test Case 5: 5-Cycle");
+        System.out.println("Description: Tests algorithm on a 5-cycle (odd-length cycle)");
+        System.out.println("Graph: 0-1-2-3-4-0 (5-cycle)");
+        System.out.println("Expected Result: Component 1: Not Bipartite");
+        System.out.println("Input:");
+        System.out.println("5 5");
+        System.out.println("0 1");
+        System.out.println("1 2");
+        System.out.println("2 3");
+        System.out.println("3 4");
+        System.out.println("4 0");
+        System.out.println("Expected Output:");
+        System.out.println("Component 1: Not Bipartite");
+        System.out.println("Odd cycle: 0 1 2 3 4 0");
+        System.out.println("---\n");
     }
 }
