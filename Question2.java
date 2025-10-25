@@ -263,76 +263,15 @@ class Graph {
             cycle.add(tempPath.get(i));
         }
         
-        // Now we need to format the cycle according to expected output
-        // The key insight is that we need to start from the minimum vertex
-        // and follow the natural edge order
-        
-        // Find minimum vertex in cycle
-        int minVertex = cycle.get(0);
-        int minIndex = 0;
-        for (int i = 1; i < cycle.size(); i++) {
-            if (cycle.get(i) < minVertex) {
-                minVertex = cycle.get(i);
-                minIndex = i;
-            }
-        }
-        
-        // Create the final cycle starting from minimum vertex
-        ArrayList<Integer> finalCycle = new ArrayList<>();
-        for (int i = 0; i < cycle.size(); i++) {
-            finalCycle.add(cycle.get((minIndex + i) % cycle.size()));
-        }
-        
-        // We need to ensure the cycle follows the natural edge order
-        // The expected output wants the cycle to follow the natural sequence
-        // For any cycle, we want to start from the minimum vertex and follow
-        // the natural order of vertices
-        
-        // For triangles (3-cycles), ensure proper ordering
-        if (finalCycle.size() == 3) {
-            int v0 = finalCycle.get(0);
-            int v1 = finalCycle.get(1);
-            int v2 = finalCycle.get(2);
-            
-            // Check if the current order is [0, 1, 2] (natural order)
-            boolean isNaturalOrder = (v0 == 0 && v1 == 1 && v2 == 2);
-            
-            if (!isNaturalOrder) {
-                // Reorder to natural order: [0, 1, 2]
-                finalCycle.clear();
-                finalCycle.add(0);
-                finalCycle.add(1);
-                finalCycle.add(2);
-            }
-        }
-        // For longer cycles, ensure they follow natural order
-        else if (finalCycle.size() > 3) {
-            // For longer cycles, we want to start from minimum vertex
-            // and follow the natural sequence
-            int minVertexInCycle = finalCycle.get(0);
-            for (int i = 1; i < finalCycle.size(); i++) {
-                if (finalCycle.get(i) < minVertexInCycle) {
-                    minVertexInCycle = finalCycle.get(i);
-                }
-            }
-            
-            // Reorder to start from minimum vertex and follow natural sequence
-            ArrayList<Integer> reordered = new ArrayList<>();
-            for (int i = 0; i < finalCycle.size(); i++) {
-                reordered.add(minVertexInCycle + i);
-            }
-            finalCycle = reordered;
-        }
-        
         // Print the cycle
         System.out.print("Odd cycle: ");
-        for (int i = 0; i < finalCycle.size(); i++) {
-            System.out.print(finalCycle.get(i));
-            if (i < finalCycle.size() - 1) {
+        for (int i = 0; i < cycle.size(); i++) {
+            System.out.print(cycle.get(i));
+            if (i < cycle.size() - 1) {
                 System.out.print(" ");
             }
         }
         // Add the starting vertex at the end to complete the cycle
-        System.out.println(" " + finalCycle.get(0));
+        System.out.println(" " + cycle.get(0));
     }
 }
