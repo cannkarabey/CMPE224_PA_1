@@ -206,7 +206,7 @@ Each late day results in a **20-point deduction.**
 
 ### GRADING DISTRIBUTION
 
-#### 🔹 CODES (50%)
+#### CODES (50%)
 - Question 1: 25%  
 - Question 2: 25%  
 Breakdown:
@@ -214,7 +214,7 @@ Breakdown:
 - 15% → Hidden test cases  
 - 20% → Approach to the problem  
 
-#### 🔹 REPORT (50%)
+#### REPORT (50%)
 - Question 1: 25%  
 - Question 2: 25%  
 Breakdown:
