@@ -1,3 +1,137 @@
+# CMPE224 / 343 - PROGRAMMING HOMEWORK 1 (FALL 2025)
+
+---
+
+## SECTION 1: GENERAL RULES AND TIMELINE
+
+**Deadline:**  
+The final submission deadline for the assignment is **Sunday, October 26, 2025, at 23:55.**
+
+**Group Work:**  
+You are allowed to complete this assignment in groups of **only 2 people.**  
+If you choose to work with a partner, both names must be added to the Excel file shared on LMS by **Monday, October 13, at 23:59.**  
+No names can be added after this deadline — otherwise, you must complete the assignment individually.
+
+**Methods for Asking Questions:**  
+Questions related to the homework will only be accepted via the following two methods:
+
+1. **Moodle Forum:** The "HW Question-and-Answer (Q&A) Forum" on Moodle.  
+2. **Recitation Hours:** Two Q&A sessions will be held via Zoom:
+   - **Friday, October 17, 18:00–19:00**
+   - **Friday, October 24, 18:00–19:00**
+
+Additionally, the **course tutors** (Alperen Karadağ, Aysel Arpacı, Mert Temür) can assist during their office hours.  
+You are expected to **read the entire homework document carefully** before asking questions.
+
+**Grader:**  
+The assignment will be graded by **TA Deniz Merve Uzun.**
+
+---
+
+## SECTION 2: PROGRAMMING TASK – CORE REQUIREMENTS
+
+- You are required to solve **two programming problems.**  
+- You must **design and implement your own graph data structure** using adjacency lists, inspired by your textbook.
+
+**Restrictions:**  
+- You are **not allowed** to use any external libraries or `.jar` files.  
+- Any solution **not using a graph data structure** will not be evaluated.  
+
+**Method Names:**  
+- You **cannot modify** the given method names.  
+- However, you may add additional **data members** or **member functions** if necessary.
+
+**Class Names:**  
+- Class names **must match exactly** as given in the homework description.
+
+---
+
+## SECTION 3: QUESTION 1 (25 POINTS) – CRITICAL BRIDGES
+
+**Scenario:**  
+You are analyzing a network of **sea bridges** (two-way routes) that connect **islands** (city nodes) in an archipelago nation.  
+
+**Objective:**  
+Identify all **critical bridges** — bridges whose failure or closure would disconnect parts of the country.
+
+**Tasks:**
+1. Implement a program that finds all critical bridges in the network.  
+2. Print each critical bridge as a pair `(u, v)` in **lexicographical order**.  
+3. Finally, print the total number of critical bridges found.
+
+**Input Format:**
+N M
+U V
+U V
+...
+
+markdown
+Copy code
+- `N`: total number of islands (vertices, labeled 0..N−1)  
+- `M`: total number of bridges (edges)  
+- Each of the next `M` lines represents a **two-way bridge** between `U` and `V`.  
+- No parallel bridges or self-loops exist.
+
+**Output Format:**
+Bridge list:
+u v
+u v
+...
+Total bridges: K
+
+markdown
+Copy code
+- Pairs must be listed **lexicographically** (sorted by `u`, then `v`).  
+- If there are no bridges, print only:
+Total bridges: 0
+
+pgsql
+Copy code
+
+---
+
+## SECTION 4: QUESTION 2 (25 POINTS) – MUSEUMS (BIPARTITE CHECK)
+
+**Scenario:**  
+You are managing pedestrian flow between **museums** connected by **corridors** in a district.  
+Each museum is a vertex, and each corridor is an undirected edge.
+
+**Objective:**  
+Determine whether the graph can be divided into two groups — **"Blue"** and **"Gold"** — such that every corridor connects a Blue museum to a Gold museum.  
+This is equivalent to checking if the graph is **2-colorable (Bipartite).**
+
+**Tasks:**
+1. Detect all **connected subnetworks (components)** in the graph.  
+2. For each component, check if it is **Bipartite** using **Breadth-First Search (BFS)**.  
+3. If a component is **not Bipartite**, print one **odd-length cycle** found during BFS as proof.
+
+**Input Format:**
+N M
+U V
+U V
+...
+
+markdown
+Copy code
+- `N`: total number of museums (vertices, labeled 0..N−1)  
+- `M`: total number of corridors (edges)  
+- Each of the next `M` lines represents a corridor between `U` and `V`.  
+- The graph may be **disconnected** (contain multiple components).
+
+**Output Format:**
+For each component (processed in increasing order of smallest vertex ID):
+
+If Bipartite:
+Component i: Bipartite
+
+yaml
+Copy code
+If not Bipartite:
+Component i: Not Bipartite
+Odd cycle: v0 v1 v2 ... v0
+
+markdown
+Copy code
 (The cycle must start and end at the same vertex.)
 
 ---
